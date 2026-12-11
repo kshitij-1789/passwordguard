@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d18" />
+  <meta name="description" content="Analyze password strength and create stronger passwords locally in your browser." />
+  <title>PasswordGuard — Password Security</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="PasswordGuard home"><span class="brand-mark">⌑</span><span>Password<span class="brand-accent">Guard</span></span></a>
+    <div class="top-note"><span class="live-dot"></span> LOCAL-ONLY SECURITY TOOL</div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> YOUR FIRST LINE OF DEFENCE</div>
+      <h1>Make your passwords<br><span>hard to crack.</span></h1>
+      <p class="hero-copy">Check password strength, understand weaknesses, and build a stronger password in seconds.</p>
+      <div class="privacy-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 2.9 8.2 7 10 4.1-1.8 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg> Your password stays in this browser</div>
+    </section>
+
+    <section class="workspace" aria-label="Password analyzer">
+      <div class="panel analyzer-panel">
+        <div class="panel-heading"><div><div class="step-label">01 / ANALYZE</div><h2>Test your password</h2></div><span class="heading-icon">⌁</span></div>
+        <label class="field-label" for="passwordInput">ENTER A PASSWORD</label>
+        <div class="password-field"><input id="passwordInput" type="password" placeholder="Type a password to check..." autocomplete="off" spellcheck="false" /><button class="icon-button" id="toggleVisibility" type="button" aria-label="Show password" title="Show password"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+        <div class="strength-row"><span class="muted-label">PASSWORD STRENGTH</span><strong id="strengthLabel" class="strength-value neutral">WAITING</strong></div>
+        <div class="meter" role="progressbar" aria-label="Password strength" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="strengthMeter"><span id="meterFill"></span></div>
+        <div class="score-caption"><span id="scoreText">Enter a password to begin analysis.</span><span id="scoreNumber">— / 4</span></div>
+        <div class="checks-grid" id="checksGrid">
+          <div class="check-item" data-check="length"><span class="check-icon">○</span> 12+ characters</div>
+          <div class="check-item" data-check="upper"><span class="check-icon">○</span> Uppercase letter</div>
+          <div class="check-item" data-check="lower"><span class="check-icon">○</span> Lowercase letter</div>
+          <div class="check-item" data-check="number"><span class="check-icon">○</span> Number</div>
+          <div class="check-item" data-check="symbol"><span class="check-icon">○</span> Special character</div>
+          <div class="check-item" data-check="pattern"><span class="check-icon">○</span> No obvious pattern</div>
+        </div>
+        <div class="feedback-box" id="feedbackBox"><span class="feedback-symbol">✦</span><span id="feedbackText">Your analysis and suggestions will appear here.</span></div>
+      </div>
+
+      <div class="panel improve-panel">
+        <div class="panel-heading"><div><div class="step-label">02 / STRENGTHEN</div><h2>Build a better password</h2></div><span class="heading-icon">✳</span></div>
+        <p class="panel-intro">Choose how you want to improve your password. Analyze a password first to enable the options.</p>
+        <div class="option-card" id="basedCard">
+          <div class="option-top"><span class="option-icon">↗</span><span class="option-tag">PERSONALIZED</span></div>
+          <h3>Strengthen my password</h3><p>Keep a recognizable part of your original password and add secure random characters.</p>
+          <button class="secondary-button" id="strengthenButton" type="button" disabled>Strengthen original <span>→</span></button>
+        </div>
+        <div class="option-card featured" id="randomCard">
+          <div class="option-top"><span class="option-icon">✧</span><span class="option-tag">RECOMMENDED</span></div>
+          <h3>Generate a new password</h3><p>Create a completely random password using the browser's secure random generator.</p>
+          <button class="primary-button" id="generateButton" type="button">Generate new password <span>→</span></button>
+        </div>
+        <div class="result-area" id="resultArea" hidden>
+          <div class="result-heading"><span>YOUR NEW PASSWORD</span><span class="result-status"><i></i> GENERATED</span></div>
+          <div class="result-password"><code id="generatedPassword"></code><button id="copyButton" class="icon-button copy-button" type="button" aria-label="Copy generated password" title="Copy password"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div>
+          <div class="result-bottom"><span id="resultStrength">VERY STRONG</span><button id="regenerateButton" type="button">↻ Make another</button></div>
+          <p class="result-warning">Save it in a trusted password manager. This password is not stored by this website.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bottom-strip"><div class="bottom-icon">⌑</div><div><strong>Security starts with better habits.</strong><p>Use a unique password for every account and enable multi-factor authentication whenever possible.</p></div><span class="bottom-code">PG / 01</span></section>
+    <footer><span>© 2026 PASSWORDGUARD</span><span>BUILT FOR A MORE SECURE WEB <b>·</b> NO SERVER · NO TRACKING</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
